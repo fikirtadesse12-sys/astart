@@ -1,0 +1,190 @@
+/* CSS Reset and Variables */
+:root {
+    --primary-color: #003366; /* Deep Blue for ENS */
+    --secondary-color: #FFCC00; /* Gold/Yellow Accent */
+    --text-color: #333;
+    --bg-light: #f4f4f4;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: lightgray;
+    color: black;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--primary-color);
+    color: var(--white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.nav-links {
+    display: flex;
+}
+
+.nav-links li a {
+    padding: 0.5rem 1rem;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+.nav-links li a:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: 5px;
+}
+
+.burger {
+    display: none; /* Hide burger menu on desktop */
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Hero Section */
+.hero {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 100px 5%;
+    text-align: center;
+    /* Add a background image here in a real scenario */
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: transform 0.3s;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+}
+
+/* General Sections */
+.section-padded {
+    padding: 4rem 5%;
+    text-align: center;
+    background: var(--bg-light);
+}
+
+.contact-section {
+    background: lightseagreen;
+}
+#admissions {
+        background: lightcoral;
+}
+
+h2 {
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+/* Cards (Flexbox Layout) */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 10px 5px 10px black;
+    flex: 1;
+}
+
+/* Footer */
+footer {
+    background: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+}
+
+
+/* Media Queries for Responsiveness (Mobile View) */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        right: -100%;
+        height: 90vh;
+        top: 60px; /* Adjust based on navbar height */
+        background-color: var(--primary-color);
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+        transition: transform 0.5s ease-in;
+    }
+
+    .nav-links li {
+        margin: 0;
+        text-align: center;
+    }
+
+    .nav-links li a {
+        padding: 1rem;
+        border-bottom: 1px solid var(--secondary-color);
+    }
+    
+    .nav-links.nav-active {
+        right: 0;
+    }
+
+    .burger {
+        display: block; /* Show burger menu on mobile */
+    }
+
+    .card-container {
+        flex-direction: column;
+    }
+}
